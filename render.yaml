@@ -1,0 +1,12 @@
+# Черновик для Render.com: в панели задайте секрет API_KEY; при необходимости поправьте DATABASE_URL.
+services:
+  - type: web
+    name: product-inventory-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./inventory_app.db
+      - key: API_KEY
+        generateValue: true
